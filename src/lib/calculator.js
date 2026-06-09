@@ -4,6 +4,9 @@
 // - sub : subtraction
 // - mul : multiplication
 // - div : division
+// - modulo : remainder
+// - power : exponentiation
+// - squareRoot : square root
 
 function toNumber(n) {
   const v = Number(n);
@@ -34,4 +37,21 @@ function div(...nums) {
   return numbers.reduce((a, b) => a / b);
 }
 
-module.exports = { add, sub, mul, div };
+function modulo(a, b) {
+  const x = toNumber(a);
+  const y = toNumber(b);
+  if (y === 0) throw new Error('division by zero');
+  return x % y;
+}
+
+function power(base, exponent) {
+  return Math.pow(toNumber(base), toNumber(exponent));
+}
+
+function squareRoot(n) {
+  const v = toNumber(n);
+  if (v < 0) throw new Error('square root of negative number');
+  return Math.sqrt(v);
+}
+
+module.exports = { add, sub, mul, div, modulo, power, squareRoot };

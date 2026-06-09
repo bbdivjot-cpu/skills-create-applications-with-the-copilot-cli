@@ -1,4 +1,4 @@
-const { add, sub, mul, div } = require('../lib/calculator');
+const { add, sub, mul, div, modulo, power, squareRoot } = require('../lib/calculator');
 
 describe('Calculator library', () => {
   test('addition: 2 + 3 = 5', () => {
@@ -47,5 +47,34 @@ describe('Calculator library', () => {
 
   test('div requires at least two args', () => {
     expect(() => div(1)).toThrow(/requires at least two arguments/);
+  });
+
+  // New tests for extended operations (see images/calc-extended-operations.png)
+  test('modulo: 10 % 3 = 1', () => {
+    expect(modulo(10, 3)).toBe(1);
+  });
+
+  test('modulo by zero throws', () => {
+    expect(() => modulo(5, 0)).toThrow('division by zero');
+  });
+
+  test('power: 2 ^ 8 = 256', () => {
+    expect(power(2, 8)).toBe(256);
+  });
+
+  test('power with negative exponent: 2 ^ -1 = 0.5', () => {
+    expect(power(2, -1)).toBeCloseTo(0.5);
+  });
+
+  test('squareRoot: sqrt(16) = 4', () => {
+    expect(squareRoot(16)).toBe(4);
+  });
+
+  test('squareRoot of negative number throws', () => {
+    expect(() => squareRoot(-9)).toThrow('square root of negative number');
+  });
+
+  test('invalid input to modulo throws', () => {
+    expect(() => modulo('x', 2)).toThrow(/Invalid number/);
   });
 });
