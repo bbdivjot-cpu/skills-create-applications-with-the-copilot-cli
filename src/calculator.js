@@ -1,18 +1,13 @@
 #!/usr/bin/env node
 
-// Node.js CLI Calculator
-// Supported operations:
+// CLI wrapper for calculator library
+// Supported operations (delegated to src/lib/calculator.js):
 // - add : addition
 // - sub : subtraction
 // - mul : multiplication
 // - div : division
 
-// Usage examples:
-// node src/calculator.js add 1 2    => 3
-// node src/calculator.js sub 5 3    => 2
-// node src/calculator.js mul 4 2.5  => 10
-// node src/calculator.js div 10 2   => 5
-
+const { add, sub, mul, div } = require('./lib/calculator');
 const [,, op, ...args] = process.argv;
 
 function printUsage() {
@@ -31,40 +26,34 @@ if (args.length < 2) {
   process.exit(1);
 }
 
-const nums = args.map(n => {
-  const v = Number(n);
-  if (Number.isNaN(v)) {
-    console.error(`Error: invalid number '${n}'`);
-    process.exit(1);
+const nums = args;
+
+try {
+  let result;
+  switch (op) {
+    case 'add':
+      result = add(...nums);
+      break;
+    case 'sub':
+      result = sub(...nums);
+      break;
+    case 'mul':
+      result = mul(...nums);
+      break;
+    case 'div':
+      result = div(...nums);
+      break;
+    default:
+      console.error(`Error: unknown operation '${op}'`);
+      printUsage();
+      process.exit(1);
   }
-  return v;
-});
-
-let result;
-switch (op) {
-  case 'add':
-    result = nums.reduce((a, b) => a + b, 0);
-    break;
-  case 'sub':
-    // left-to-right subtraction: a - b - c - ...
-    result = nums.reduce((a, b) => a - b);
-    break;
-  case 'mul':
-    result = nums.reduce((a, b) => a * b, 1);
-    break;
-  case 'div':
-    // left-to-right division: a / b / c / ...
-    if (nums.slice(1).some(n => n === 0)) {
-      console.error('Error: division by zero');
-      process.exit(2);
-    }
-    result = nums.reduce((a, b) => a / b);
-    break;
-  default:
-    console.error(`Error: unknown operation '${op}'`);
-    printUsage();
-    process.exit(1);
+  console.log(result);
+} catch (err) {
+  if (/division by zero/.test(err.message)) {
+    console.error('Error: division by zero');
+    process.exit(2);
+  }
+  console.error('Error:', err.message);
+  process.exit(1);
 }
-
-// Print numeric result
-console.log(result);
